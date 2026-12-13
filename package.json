@@ -1,0 +1,17 @@
+{
+  "name": "shayan-askari-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bilingual static portfolio of Shayan Askari, computer engineering student, developer and product builder.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json && node .build/build.js",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.173.1"
+  }
+}

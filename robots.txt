@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shayan1928.github.io/shayanAI/sitemap.xml
