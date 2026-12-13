@@ -1,23 +1,17 @@
 # Shayan Askari — portfolio
 
-An editorial-style, bilingual Persian and English portfolio for Shayan Askari, a computer engineering student, founder and lead developer at AITAZ, product builder, visual designer and technical writer. The site uses a hand-built TypeScript static generator, custom responsive CSS artwork, local project illustrations, dedicated project pages and native light/dark themes.
+A bilingual Persian and English portfolio for Shayan Askari, computer engineering student, founder and lead developer at AITAZ. It includes focused project pages, room for writing, visual design and academic work, a responsive layout, and dark and light themes.
 
 ## Build
 
-Install Node.js 22 or newer, run npm ci, then run npm run build. The generated website is written to dist/ and mirrored to the repository root for GitHub Pages.
+With Node.js 22 or newer, run npm ci and then npm run build. The TypeScript builder creates a complete static website in dist/ and mirrors the files to the repository root for GitHub Pages.
 
-## Preview and publish on Cloudflare Workers
-
-Run npm run dev to test the static-asset Worker locally. wrangler.jsonc serves dist/ as Worker assets and includes a custom 404 page. Run npm run deploy after authenticating Wrangler with a Cloudflare account to publish it. No server-side runtime is required.
-
-## Hosting
-
-GitHub Pages serves the generated static files from the main branch root. Cloudflare Workers serves the same files from dist/ through its static-assets binding. Set SITE_URL to the final website address before building when a custom domain is ready.
+The generated dist/ folder can also be copied to any web server that serves static files. It needs no database or server-side application runtime. Change SITE_URL before building if the public website address changes.
 
 ## Content
 
-Project pages summarize existing public project information and link to public overviews. Private implementation source is not copied into this repository. Writing, visual-design and student-project sections are ready for selected examples to be added later.
+Five current public product overviews have individual pages. Articles, visual-design work and student projects have concise sections ready for selected examples.
 
 ## Accessibility and assets
 
-The site uses semantic HTML, keyboard-visible focus, reduced-motion support, responsive layouts and local WebP images. The portrait and project illustrations are existing AITAZ portfolio assets.
+The pages use semantic HTML, visible keyboard focus, reduced-motion support, responsive layouts, local WebP artwork and a self-hosted Estedad Persian typeface. See OFL-Estedad.txt for its license.
