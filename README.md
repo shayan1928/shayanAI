@@ -4,7 +4,7 @@ An editorial-style, bilingual Persian and English portfolio for Shayan Askari, a
 
 ## Build
 
-Install Node.js 22 or newer, run npm ci, then run npm run build. The generated website is in dist/.
+Install Node.js 22 or newer, run npm ci, then run npm run build. The generated website is written to dist/ and mirrored to the repository root for GitHub Pages.
 
 ## Preview and publish on Cloudflare Workers
 
@@ -12,7 +12,7 @@ Run npm run dev to test the static-asset Worker locally. wrangler.jsonc serves d
 
 ## Hosting
 
-GitHub Pages can serve the generated static files from the main branch root. Cloudflare Workers serves the same files directly from its static-assets binding. Set SITE_URL to the final website address before building when a custom domain is ready.
+GitHub Pages serves the generated static files from the main branch root. Cloudflare Workers serves the same files from dist/ through its static-assets binding. Set SITE_URL to the final website address before building when a custom domain is ready.
 
 ## Content
 

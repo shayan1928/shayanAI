@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 type Language = "fa" | "en";
@@ -249,7 +249,8 @@ async function build(): Promise<void> {
   await writeFile(path.join(out, "robots.txt"), "User-agent: *\nAllow: /\nSitemap: " + siteUrl + "/sitemap.xml\n", "utf8");
   await writeFile(path.join(out, "_headers"), "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/*.webp\n  Cache-Control: public, max-age=31536000, immutable\n", "utf8");
   await writeFile(path.join(out, "favicon.svg"), "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='#111713'/><path d='M16 47V17h8l16 19V17h8v30h-8L24 28v19z' fill='#c7f36a'/><circle cx='50' cy='14' r='4' fill='#ef866e'/></svg>", "utf8");
-  console.log("Built " + pages.length + " static pages and " + assets.length + " local assets in dist/.");
+  await cp(out, root, { recursive: true, force: true });
+  console.log("Built " + pages.length + " static pages and " + assets.length + " local assets in dist/ and mirrored them to the GitHub Pages root.");
 }
 
 build().catch(function (error: unknown) { console.error(error); process.exitCode = 1; });
